@@ -1,0 +1,39 @@
+/* =========================================
+   Page d'accueil : menu de filtres
+   ========================================= */
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 51px 0;
+}
+
+.filter-btn {
+  box-sizing: border-box;
+  height: 37px;
+  min-width: 100px;
+  padding: 0 25px;
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: normal;
+  color: #1D6154;
+  background-color: transparent;
+  border: 1px solid #1D6154;
+  border-radius: 60px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  color: #FFFFFF;
+  background-color: #1D6154;
+}
+
+.filter-btn:focus-visible {
+  outline: 2px solid #B1663C;
+  outline-offset: 2px;
+}
