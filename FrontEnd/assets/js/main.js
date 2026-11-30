@@ -1,23 +1,24 @@
 /**
  * Point d'entrée de la page d'accueil.
- * Orchestre les modules : récupère les données via l'API,
- * puis les confie au module d'affichage.
  */
 import { fetchWorks } from "./api.js";
 import { renderGallery, renderGalleryError } from "./gallery.js";
+import { getCategoriesFromWorks, filterWorks, renderFilters } from "./filters.js";
 
 const gallery = document.querySelector(".gallery");
+const filtersContainer = document.querySelector(".filters");
 
-/**
- * Charge les travaux et les affiche.
- * En cas d'échec (backend arrêté, erreur serveur), l'utilisateur voit
- * un message clair au lieu d'une galerie vide, et le détail technique
- * reste disponible dans la console pour le débogage.
- */
 async function init() {
   try {
+    // Un seul appel réseau : les travaux sont gardés en mémoire
+    // et filtrés côté navigateur à chaque clic.
     const works = await fetchWorks();
     renderGallery(gallery, works);
+
+    const categories = getCategoriesFromWorks(works);
+    renderFilters(filtersContainer, categories, (categoryId) => {
+      renderGallery(gallery, filterWorks(works, categoryId));
+    });
   } catch (error) {
     console.error(error);
     renderGalleryError(gallery, "Les projets n'ont pas pu être chargés.");
