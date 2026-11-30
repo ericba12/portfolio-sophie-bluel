@@ -185,3 +185,12 @@ footer nav ul {
 	justify-content: flex-end;
 	margin: 2em
 }
+
+nav a {
+	color: inherit;
+	text-decoration: none;
+}
+
+nav a[aria-current="page"] {
+	font-weight: 600;
+}
