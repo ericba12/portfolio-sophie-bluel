@@ -1,0 +1,110 @@
+/* =========================================
+   Page de connexion (maquette : frame « Login », 1440px)
+   ========================================= */
+
+.login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 150px auto 355px;
+}
+
+.login h2 {
+  margin: 0 0 37px;
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: normal;
+  color: #1D6154;
+  text-align: center;
+}
+
+/* ---------- Formulaire ---------- */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  width: 379px;
+}
+
+.login-form label {
+  margin-bottom: 7px;
+  font-family: "Work Sans", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: normal;
+  color: #3D3D3D;
+}
+
+.login-form input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 51px;
+  margin-bottom: 30px;
+  padding: 0 15px;
+  font-family: "Work Sans", sans-serif;
+  font-size: 14px;
+  color: #3D3D3D;
+  background-color: #FFFFFF;
+  border: none;
+  border-radius: 0;
+  box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.09);
+}
+
+.login-form input:last-of-type {
+  margin-bottom: 0;
+}
+
+.login-form input:focus-visible {
+  outline: 2px solid #1D6154;
+  outline-offset: 2px;
+}
+
+/* ---------- Message d'erreur (absent de la maquette) ---------- */
+
+.login-error {
+  margin: 20px 0 0;
+  font-family: "Work Sans", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #B3261E;
+  text-align: center;
+}
+
+/* ---------- Bouton ---------- */
+
+.login-submit {
+  align-self: center;
+  width: 179px;
+  height: 36px;
+  margin-top: 37px;
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #FFFFFF;
+  background-color: #1D6154;
+  border: none;
+  border-radius: 60px;
+  cursor: pointer;
+}
+
+.login-submit:focus-visible {
+  outline: 2px solid #B1663C;
+  outline-offset: 2px;
+}
+
+/* ---------- Lien mot de passe oublié ---------- */
+
+.login-forgot {
+  margin-top: 28px;
+  font-family: "Work Sans", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: #3D3D3D;
+  text-decoration: underline;
+}
+
+.login-forgot:focus-visible {
+  outline: 2px solid #1D6154;
+  outline-offset: 2px;
+}
