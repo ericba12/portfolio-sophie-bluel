@@ -52,6 +52,7 @@ body {
 	margin:auto;
 	font-family: 'Work Sans' ;
 	font-size: 14px;
+	background-color: #FFFEF8;
 }
 header {
 	display: flex;
@@ -180,10 +181,22 @@ input[type="submit"]{
 	border-radius: 60px ;
 }
 
+footer {
+	background-color: #FFFFFF;
+	box-shadow: 0 0 0 100vmax #FFFFFF;
+	clip-path: inset(0 -100vmax);
+}
+
 footer nav ul {
 	display: flex;
 	justify-content: flex-end;
-	margin: 2em
+	height: 60px;
+	margin: 0;
+}
+
+footer nav li {
+	font-weight: 300;
+	font-size: 14px;
 }
 
 nav a {
