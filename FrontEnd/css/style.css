@@ -47,6 +47,28 @@ table {
 	border-spacing: 0;
 }
 /** end reset css**/
+/* ---------- Utilitaires ---------- */
+
+/* L'attribut hidden l'emporte toujours,
+   même sur un élément qui a un display défini en CSS */
+[hidden] {
+	display: none !important;
+}
+
+/* Masqué à l'écran, mais toujours présent pour le navigateur
+   (validation des formulaires) et les lecteurs d'écran */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
 body {
 	max-width: 1140px;
 	margin:auto;
