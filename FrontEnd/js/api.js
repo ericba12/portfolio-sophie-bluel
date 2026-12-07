@@ -3,6 +3,7 @@
  * Tous les appels réseau passent par ce fichier.
  */
 import { API_URL } from "./config.js";
+import { getToken } from "./auth.js";
 
 /**
  * Erreur renvoyée par l'API, avec son code HTTP.
@@ -67,5 +68,26 @@ export function login(email, password) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, password }),
+  });
+}
+
+/**
+ * En-tête d'authentification pour les routes protégées.
+ * Le token ne part que vers notre API (la CSP interdit toute autre destination).
+ */
+function authHeaders() {
+  return { Authorization: `Bearer ${getToken()}` };
+}
+
+/**
+ * Supprime un travail.
+ * @param {number} id - Identifiant du travail
+ * @returns {Promise<null>} null : l'API répond 204, sans contenu
+ * @throws {ApiError} 401 si le token est absent ou expiré
+ */
+export function deleteWork(id) {
+  return request(`/works/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    headers: authHeaders(),
   });
 }
