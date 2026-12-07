@@ -5,7 +5,7 @@
  * de l'onglet, contrairement à localStorage, ce qui limite les risques
  * sur un ordinateur partagé.
  */
-const TOKEN_KEY = "sophie-bluel-token";
+const TOKEN_KEY = "session-token";
 
 /**
  * Enregistre le token après une connexion réussie.
