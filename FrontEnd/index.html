@@ -75,5 +75,51 @@
 		</ul>
 	</nav>
 </footer>
+<dialog id="modal" class="modal" aria-labelledby="modal-title">
+	<div class="modal-wrapper">
+
+		<div class="modal-nav">
+			<button type="button" class="modal-icon-button modal-back" aria-label="Retour à la galerie" hidden>
+				<img src="./assets/icons/arrow-left.svg" alt="">
+			</button>
+			<button type="button" class="modal-icon-button modal-close" aria-label="Fermer la fenêtre">
+				<img src="./assets/icons/xmark.svg" alt="">
+			</button>
+		</div>
+
+		<h3 id="modal-title" class="modal-title">Galerie photo</h3>
+
+		<!-- Vue 1 : galerie -->
+		<section class="modal-view" data-view="gallery">
+			<div class="modal-gallery"></div>
+			<hr class="modal-separator">
+			<button type="button" class="modal-button" data-goto="add">Ajouter une photo</button>
+		</section>
+
+		<!-- Vue 2 : ajout d'un travail -->
+		<section class="modal-view" data-view="add" hidden>
+			<form id="add-work-form" class="add-form">
+				<div class="upload-zone">
+					<img class="upload-icon" src="./assets/icons/image.svg" alt="">
+					<label for="work-image" class="upload-button">+ Ajouter photo</label>
+					<input type="file" id="work-image" name="image" class="visually-hidden" accept="image/png, image/jpeg" required>
+					<p class="upload-hint">jpg, png : 4mo max</p>
+				</div>
+
+				<label for="work-title">Titre</label>
+				<input type="text" id="work-title" name="title" required>
+
+				<label for="work-category">Catégorie</label>
+				<select id="work-category" name="category" required>
+					<option value=""></option>
+				</select>
+
+				<hr class="modal-separator">
+				<button type="submit" class="modal-button" disabled>Valider</button>
+			</form>
+		</section>
+
+	</div>
+</dialog>
 </body>
 </html>
