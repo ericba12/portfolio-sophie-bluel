@@ -15,6 +15,7 @@ const goToAddButton = modal.querySelector('[data-goto="add"]');
 const views = modal.querySelectorAll(".modal-view");
 const modalGallery = modal.querySelector(".modal-gallery");
 const addForm = modal.querySelector("#add-work-form");
+const categorySelect = modal.querySelector("#work-category");
 
 // Titre affiché pour chaque vue
 const TITLES = {
@@ -83,6 +84,24 @@ export function renderModalGallery(works) {
   });
 
   modalGallery.replaceChildren(fragment);
+}
+
+/**
+ * Remplit la liste déroulante des catégories du formulaire d'ajout.
+ * La première option, vide, reste en place : elle oblige à faire un choix.
+ * @param {Array<{id:number, name:string}>} categories
+ */
+export function fillCategorySelect(categories) {
+  const fragment = document.createDocumentFragment();
+
+  categories.forEach((category) => {
+    const option = document.createElement("option");
+    option.value = category.id;           // l'API attend l'id de la catégorie
+    option.textContent = category.name;   // ce que l'utilisateur voit
+    fragment.appendChild(option);
+  });
+
+  categorySelect.appendChild(fragment);
 }
 
 /**
