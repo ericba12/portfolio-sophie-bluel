@@ -117,6 +117,14 @@ body:has(.modal[open]) {
 	height: 11px;
 }
 
+.modal-error {
+	margin-top: 20px;
+	font-family: "Work Sans", sans-serif;
+	font-size: 14px;
+	color: #B3261E;
+	text-align: center;
+}
+
 /* ---------- Séparateur et bouton principal ---------- */
 
 .modal-separator {

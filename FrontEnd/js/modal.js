@@ -16,6 +16,10 @@ const views = modal.querySelectorAll(".modal-view");
 const modalGallery = modal.querySelector(".modal-gallery");
 const addForm = modal.querySelector("#add-work-form");
 const categorySelect = modal.querySelector("#work-category");
+const modalError = modal.querySelector(".modal-error");
+
+// Fonction de suppression fournie par main.js (voir initModal)
+let deleteHandler = null;
 
 // Titre affiché pour chaque vue
 const TITLES = {
@@ -49,6 +53,23 @@ export function openModal() {
  */
 export function closeModal() {
   modal.close();
+}
+
+/**
+ * Affiche un message d'erreur dans la vue galerie.
+ * @param {string} message
+ */
+function showModalError(message) {
+  modalError.textContent = message;
+  modalError.hidden = false;
+}
+
+/**
+ * Masque le message d'erreur.
+ */
+function hideModalError() {
+  modalError.textContent = "";
+  modalError.hidden = true;
 }
 
 /**
@@ -109,24 +130,69 @@ export function fillCategorySelect(categories) {
  * À appeler une seule fois : jamais à chaque ouverture,
  * sinon les écouteurs s'empileraient.
  */
-export function initModal() {
+/**
+ * Branche les écouteurs de la modale.
+ * À appeler une seule fois : jamais à chaque ouverture,
+ * sinon les écouteurs s'empileraient.
+ *
+ * @param {{ onDelete: (id: number) => Promise<void> }} handlers
+ *   onDelete : supprime le travail côté API et met la page à jour
+ */
+export function initModal({ onDelete }) {
+  deleteHandler = onDelete;
+
   closeButton.addEventListener("click", closeModal);
   backButton.addEventListener("click", () => showView("gallery"));
   goToAddButton.addEventListener("click", () => showView("add"));
 
-  // Clic à l'extérieur : le fond assombri fait partie du <dialog>.
-  // Tout le contenu est dans .modal-wrapper, donc si la cible
-  // est le <dialog> lui-même, on a cliqué sur le fond.
+  // Clic à l'extérieur : seul un clic sur le fond a le <dialog> pour cible
   modal.addEventListener("click", (event) => {
     if (event.target === modal) {
       closeModal();
     }
   });
 
-  // Quelle que soit la façon de fermer (croix, fond, Échap),
-  // je repars d'un formulaire vide et de la vue galerie
+  // À chaque fermeture : formulaire vide, message effacé, retour à la galerie
   modal.addEventListener("close", () => {
     addForm.reset();
+    hideModalError();
     showView("gallery");
   });
+
+  // Un seul écouteur pour toutes les corbeilles, présentes et futures
+  modalGallery.addEventListener("click", handleDeleteClick);
+}
+
+/**
+ * Gère le clic sur une corbeille.
+ * @param {MouseEvent} event
+ */
+async function handleDeleteClick(event) {
+  const deleteButton = event.target.closest(".modal-delete");
+  if (!deleteButton) return; // clic ailleurs dans la grille
+
+  const id = Number(deleteButton.dataset.id);
+  const title = deleteButton.closest(".modal-thumb").querySelector("img").alt;
+
+  // Action définitive : on demande confirmation
+  if (!window.confirm(`Supprimer « ${title} » ?`)) return;
+
+  hideModalError();
+  deleteButton.disabled = true; // évite un double clic pendant la requête
+
+  // On prépare l'élément qui recevra le focus après la suppression
+  const thumb = deleteButton.closest(".modal-thumb");
+  const nextThumb = thumb.nextElementSibling ?? thumb.previousElementSibling;
+
+  try {
+    await deleteHandler(id);
+    // Le bouton cliqué a disparu : on place le focus sur une corbeille voisine,
+    // ou sur "Ajouter une photo" s'il n'y a plus de vignette
+    const nextFocus = nextThumb?.querySelector(".modal-delete") ?? goToAddButton;
+    nextFocus.focus();
+  } catch (error) {
+    console.error(error);
+    deleteButton.disabled = false;
+    showModalError("La suppression a échoué. Réessayez plus tard.");
+  }
 }
