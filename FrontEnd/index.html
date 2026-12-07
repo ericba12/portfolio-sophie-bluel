@@ -14,6 +14,10 @@
 	<script type="module" src="./js/main.js"></script>
 </head>
 <body>
+<div class="edit-banner">
+	<img src="./assets/icons/pen-to-square-white.svg" alt="">
+	<span>Mode édition</span>
+</div>
 <header>
 	<h1>Sophie Bluel <span>Architecte d'intérieur</span></h1>
 	<nav>
@@ -38,7 +42,13 @@
 		</article>
 	</section>
 	<section id="portfolio">
-		<h2>Mes Projets</h2>
+		<div class="portfolio-header">
+			<h2>Mes Projets</h2>
+			<button type="button" class="edit-button" aria-haspopup="dialog">
+				<img src="./assets/icons/pen-to-square.svg" alt="">
+				<span>modifier</span>
+			</button>
+		</div>
 		<div class="filters"></div>
 		<div class="gallery">
 		</div>

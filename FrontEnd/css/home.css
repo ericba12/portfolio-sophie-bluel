@@ -37,3 +37,77 @@
   outline: 2px solid #B1663C;
   outline-offset: 2px;
 }
+
+/* =========================================
+   Mode édition (utilisateur connecté)
+   ========================================= */
+
+/* Masqués par défaut, affichés seulement avec body.is-admin */
+.edit-banner,
+.edit-button {
+	display: none;
+}
+
+/* ---------- Bandeau ---------- */
+
+.is-admin .edit-banner {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	height: 59px;
+	color: #FFFFFF;
+	background-color: #000000;
+	/* Le body est limité à 1140px : on étend le fond noir
+	   sur toute la largeur de la fenêtre, comme pour le footer */
+	box-shadow: 0 0 0 100vmax #000000;
+	clip-path: inset(0 -100vmax);
+}
+
+/* ---------- Titre + bouton modifier ---------- */
+
+.portfolio-header {
+	display: flex;
+	justify-content: center;
+	align-items: baseline;
+	gap: 30px;
+}
+
+/* La marge sous le titre est désormais gérée par le bloc,
+   pas par le h2 (dans un conteneur flex, les marges ne fusionnent pas) */
+.portfolio-header h2 {
+	margin-bottom: 0;
+}
+
+.is-admin .edit-button {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 10px;
+	padding: 0;
+	font-family: "Work Sans", sans-serif;
+	font-size: 14px;
+	color: #000000;
+	background: none;
+	border: none;
+	cursor: pointer;
+}
+
+.edit-button:focus-visible {
+	outline: 2px solid #1D6154;
+	outline-offset: 4px;
+}
+
+.edit-button img {
+	position: relative;
+	top: 3px;
+}
+
+/* ---------- Pas de filtres en mode édition ---------- */
+
+.is-admin .filters {
+	display: none;
+}
+
+.is-admin .portfolio-header {
+	margin-bottom: 51px;
+}
